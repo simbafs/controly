@@ -11,7 +11,7 @@
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.1.11",
-		"astro": "^5.12.8",
+		"astro": "^5.14.3",
 		"controly": "link:../../sdk",
 		"daisyui": "^5.0.50",
 		"html5-qrcode": "^2.3.8",
