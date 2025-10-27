@@ -38,10 +38,9 @@ type Display struct {
 	Mu          sync.Mutex      // Mutex to protect access to Subscribers
 }
 
-func NewDisplay(id string, commandList json.RawMessage) *Display {
+func NewDisplay(id string) *Display {
 	return &Display{
 		ID:          id,
-		CommandList: commandList,
 		Subscribers: make(map[string]bool),
 	}
 }

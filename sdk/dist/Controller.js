@@ -1,7 +1,7 @@
 /**
  * @file Implements the Controller client for the Controly SDK.
  */
-import { ControlyBase } from './ControlyBase.js';
+import { Client } from './Client.js';
 /**
  * The Controller client for Controly.
  * This class is used for clients that need to control one or more Displays.
@@ -43,7 +43,7 @@ import { ControlyBase } from './ControlyBase.js';
  * });
  * ```
  */
-export class Controller extends ControlyBase {
+export class Controller extends Client {
     /**
      * Creates an instance of a Controller client.
      * @param options The configuration options for the Controller.

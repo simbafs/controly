@@ -1,8 +1,8 @@
 /**
  * @file Implements the Controller client for the Controly SDK.
  */
-import { ControlyBase } from './ControlyBase.js';
-import { OutgoingMessage, CommandPayload, ControllerEventMap, ControlyOptions } from './types.js';
+import { Client } from './Client.js';
+import { OutgoingMessage, CommandPayload, ControllerEventMap, ClientOptions } from './types.js';
 /**
  * The Controller client for Controly.
  * This class is used for clients that need to control one or more Displays.
@@ -44,13 +44,13 @@ import { OutgoingMessage, CommandPayload, ControllerEventMap, ControlyOptions } 
  * });
  * ```
  */
-export declare class Controller extends ControlyBase<ControllerEventMap> {
+export declare class Controller extends Client<ControllerEventMap> {
     private waitingList;
     /**
      * Creates an instance of a Controller client.
      * @param options The configuration options for the Controller.
      */
-    constructor(options: ControlyOptions);
+    constructor(options: ClientOptions);
     /**
      * Subscribes to one or more Displays to receive their command lists and status updates.
      * If a display is offline, it will be added to the waiting list.

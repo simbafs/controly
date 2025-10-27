@@ -305,7 +305,7 @@ import Layout from '../layout/layout.astro'
 			if (existing) {
 				existing.remove()
 			}
-			bindController(displayID!, commandList, $<HTMLDivElement>('#controllers')!)
+			bindController(displayID!, JSON.parse(commandList), $<HTMLDivElement>('#controllers')!)
 		})
 
 		controller.on('status', (status, from) => {

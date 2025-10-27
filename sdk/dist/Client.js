@@ -36,9 +36,9 @@ class EventEmitter {
  * Abstract base class for Controly clients, handling common WebSocket functionality.
  * @template EventMap - A map of event names to their handler types.
  */
-export class ControlyBase {
+export class Client {
     /**
-     * Creates an instance of ControlyBase.
+     * Creates an instance of Client.
      * @param options The connection options.
      * @param params URL query parameters to be added to the server URL.
      */
@@ -105,7 +105,7 @@ export class ControlyBase {
                 });
             }
         };
-        const url = new URL(options.serverUrl);
+        const url = new URL(options.serverUrl || 'wss://controly.1li.tw/ws');
         Object.entries(params).forEach(([key, value]) => {
             if (value) {
                 url.searchParams.set(key, value);

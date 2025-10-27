@@ -2,7 +2,7 @@
  * @file Implements the Display client for the Controly SDK.
  */
 
-import { ControlyBase } from './ControlyBase.js'
+import { Client } from './Client.js'
 import {
 	OutgoingMessage,
 	StatusPayload,
@@ -11,7 +11,7 @@ import {
 	DisplayEventMap,
 	SubscribedPayload,
 	UnsubscribedPayload,
-	ControlyOptions,
+	ClientOptions,
 } from './types.js'
 
 /**
@@ -41,7 +41,7 @@ import {
  * display.connect();
  * ```
  */
-export class Display extends ControlyBase<DisplayEventMap> {
+export class Display extends Client<DisplayEventMap> {
 	private commandHandlers: Map<string, CommandHandler<any>> = new Map()
 	private _subscriberCount: number = 0
 
@@ -49,11 +49,10 @@ export class Display extends ControlyBase<DisplayEventMap> {
 	 * Creates an instance of a Display client.
 	 * @param options The configuration options for the Display.
 	 */
-	constructor(options: ControlyOptions) {
+	constructor(options: ClientOptions) {
 		super(options, {
 			type: 'display',
 			id: options.id || '',
-			command_url: options.commandUrl || '',
 			token: options.token || '',
 		})
 	}
@@ -86,6 +85,13 @@ export class Display extends ControlyBase<DisplayEventMap> {
 		this.sendMessage({
 			type: 'status',
 			payload,
+		})
+	}
+
+	public setCommandList(commandList: string) {
+		this.sendMessage({
+			type: 'set_command',
+			payload: commandList,
 		})
 	}
 

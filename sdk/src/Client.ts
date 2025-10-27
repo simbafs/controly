@@ -2,7 +2,7 @@
  * @file Implements the base client with common WebSocket logic for Controly.
  */
 
-import { IncomingMessage, OutgoingMessage, MessageType, SetIdPayload, ErrorPayload, ControlyOptions } from './types.js'
+import { IncomingMessage, OutgoingMessage, MessageType, SetIdPayload, ErrorPayload, ClientOptions } from './types.js'
 
 /**
  * An internal, simple event emitter.
@@ -40,7 +40,7 @@ class EventEmitter<T extends Record<string, (...args: any[]) => void>> {
  * Abstract base class for Controly clients, handling common WebSocket functionality.
  * @template EventMap - A map of event names to their handler types.
  */
-export abstract class ControlyBase<EventMap extends Record<string, (...args: any[]) => void>> {
+export abstract class Client<EventMap extends Record<string, (...args: any[]) => void>> {
 	protected ws: WebSocket | null = null
 	protected emitter: EventEmitter<EventMap> = new EventEmitter<EventMap>()
 	protected clientId: string | null = null
@@ -58,12 +58,12 @@ export abstract class ControlyBase<EventMap extends Record<string, (...args: any
 	public readonly fullUrl: string
 
 	/**
-	 * Creates an instance of ControlyBase.
+	 * Creates an instance of Client.
 	 * @param options The connection options.
 	 * @param params URL query parameters to be added to the server URL.
 	 */
-	constructor(options: ControlyOptions, params: Record<string, string>) {
-		const url = new URL(options.serverUrl)
+	constructor(options: ClientOptions, params: Record<string, string>) {
+		const url = new URL(options.serverUrl || 'wss://controly.1li.tw/ws')
 		Object.entries(params).forEach(([key, value]) => {
 			if (value) {
 				url.searchParams.set(key, value)
@@ -201,8 +201,7 @@ export abstract class ControlyBase<EventMap extends Record<string, (...args: any
 		if (this.reconnectAttempts < this.maxRetries) {
 			this.reconnectAttempts++
 			this._log(
-				`Connection lost. Attempting to reconnect in ${this.reconnectDelay / 1000}s... (${
-					this.reconnectAttempts
+				`Connection lost. Attempting to reconnect in ${this.reconnectDelay / 1000}s... (${this.reconnectAttempts
 				}/${this.maxRetries})`,
 			)
 			this.cleanup()

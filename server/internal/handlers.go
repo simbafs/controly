@@ -4,7 +4,6 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"fmt"
-	"io"
 	"io/fs"
 	"log"
 	"math/big"
@@ -58,7 +57,8 @@ func (h *Hub) ConnectionsHandler(w http.ResponseWriter, r *http.Request) {
 // --- WebSocket Message Handlers ---
 
 func (h *Hub) handleDisplayMessage(client *Client, msg *domain.IncomingMessage) {
-	if msg.Type == "status" {
+	switch msg.Type {
+	case "status":
 		if d, ok := h.displayEntities.Load(client.id); ok {
 			display := d.(*domain.Display)
 			display.Mu.Lock()
@@ -68,6 +68,20 @@ func (h *Hub) handleDisplayMessage(client *Client, msg *domain.IncomingMessage) 
 			}
 			display.Mu.Unlock()
 			h.broadcast(subscribers, client.id, "status", msg.Payload)
+		}
+	case "set_command":
+		if d, ok := h.displayEntities.Load(client.id); ok {
+			display := d.(*domain.Display)
+			display.Mu.Lock()
+
+			display.CommandList = msg.Payload
+			subscribers := make([]string, 0, len(display.Subscribers))
+			for id := range display.Subscribers {
+				subscribers = append(subscribers, id)
+			}
+
+			display.Mu.Unlock()
+			h.broadcast(subscribers, client.id, "command_list", msg.Payload)
 		}
 	}
 }
@@ -97,7 +111,7 @@ func (h *Hub) handleControllerMessage(client *Client, msg *domain.IncomingMessag
 
 // --- Business Logic (previously use cases) ---
 
-func (h *Hub) handleNewDisplay(displayID, commandURL, token string) (string, error) {
+func (h *Hub) handleNewDisplay(displayID, token string) (string, error) {
 	if h.serverToken != "" && h.serverToken != token {
 		return "", fmt.Errorf("invalid token")
 	}
@@ -114,12 +128,7 @@ func (h *Hub) handleNewDisplay(displayID, commandURL, token string) (string, err
 		return "", fmt.Errorf("display ID conflict: %s", displayID)
 	}
 
-	commandData, err := fetchCommands(commandURL)
-	if err != nil {
-		return "", err
-	}
-
-	display := domain.NewDisplay(displayID, commandData)
+	display := domain.NewDisplay(displayID)
 	h.displayEntities.Store(displayID, display)
 	return displayID, nil
 }
@@ -307,28 +316,6 @@ func (h *Hub) generateUniqueDisplayID() (string, error) {
 	}
 }
 
-func fetchCommands(url string) ([]byte, error) {
-	if url == "" {
-		return nil, fmt.Errorf("command_url is required")
-	}
-	resp, err := http.Get(url)
-	if err != nil {
-		return nil, fmt.Errorf("failed to fetch command URL: %w", err)
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("command URL returned status code: %d", resp.StatusCode)
-	}
-
-	commandData, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read command JSON: %w", err)
-	}
-	return commandData, nil
-}
-
-// Inspector Handler
 func (h *Hub) InspectorWsHandler(w http.ResponseWriter, r *http.Request) {
 	conn, err := upgrader.Upgrade(w, r, nil)
 	if err != nil {

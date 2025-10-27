@@ -297,9 +297,8 @@ func (h *Hub) ServeWs(w http.ResponseWriter, r *http.Request) {
 	case "display":
 		clientTypeEnum = domain.ClientTypeDisplay
 		displayIDParam := r.URL.Query().Get("id")
-		commandURL := r.URL.Query().Get("command_url")
 		token := r.URL.Query().Get("token")
-		clientID, err = h.handleNewDisplay(displayIDParam, commandURL, token)
+		clientID, err = h.handleNewDisplay(displayIDParam, token)
 		if err != nil {
 			log.Printf("Display registration failed: %v", err)
 			conn.Close()

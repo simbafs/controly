@@ -1,8 +1,8 @@
 /**
  * @file Implements the Display client for the Controly SDK.
  */
-import { ControlyBase } from './ControlyBase.js';
-import { OutgoingMessage, StatusPayload, CommandHandler, DisplayEventMap, ControlyOptions } from './types.js';
+import { Client } from './Client.js';
+import { OutgoingMessage, StatusPayload, CommandHandler, DisplayEventMap, ClientOptions } from './types.js';
 /**
  * The Display client for Controly.
  * This class is used for devices that need to be controlled remotely.
@@ -30,14 +30,14 @@ import { OutgoingMessage, StatusPayload, CommandHandler, DisplayEventMap, Contro
  * display.connect();
  * ```
  */
-export declare class Display extends ControlyBase<DisplayEventMap> {
+export declare class Display extends Client<DisplayEventMap> {
     private commandHandlers;
     private _subscriberCount;
     /**
      * Creates an instance of a Display client.
      * @param options The configuration options for the Display.
      */
-    constructor(options: ControlyOptions);
+    constructor(options: ClientOptions);
     /**
      * Registers a handler function for a specific command.
      * When a Controller sends a command with a matching name, this handler is executed.
@@ -57,6 +57,7 @@ export declare class Display extends ControlyBase<DisplayEventMap> {
      * @throws {Error} if the WebSocket is not connected.
      */
     updateStatus(payload: StatusPayload): void;
+    setCommandList(commandList: string): void;
     /**
      * Returns the current number of controllers subscribed to this Display.
      * @returns The number of subscribed controllers.

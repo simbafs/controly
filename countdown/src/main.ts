@@ -10,12 +10,38 @@ const $ = document.querySelector.bind(document)
 function initializeDisplay(serverUrl: string, { token, id }: { token?: string; id?: string } = {}) {
 	const display = new Display({
 		serverUrl: serverUrl,
-		commandUrl: `${window.location}/command.json`,
 		token,
 		id,
 	})
 
 	display.on('open', id => {
+		display.setCommandList(`[
+	{
+		"name": "start",
+		"label": "Start",
+		"type": "button"
+	},
+	{
+		"name": "stop",
+		"label": "Stop",
+		"type": "button"
+	},
+	{
+		"name": "reset",
+		"label": "Reset",
+		"type": "button"
+	},
+	{
+		"name": "set_time",
+		"label": "Set Time",
+		"type": "number",
+		"default": 60,
+		"min": 1,
+		"max": 3600,
+		"step": 1
+	}
+]`)
+
 		$<HTMLDivElement>('#app')!.innerHTML = `
 				<div id="qrcode" class="flex flex-col justify-center items-center bg-white p-10 rounded-2xl shadow-xl">
 					<!-- QR Code will be inserted here -->

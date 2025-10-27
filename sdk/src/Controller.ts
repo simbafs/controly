@@ -2,7 +2,7 @@
  * @file Implements the Controller client for the Controly SDK.
  */
 
-import { ControlyBase } from './ControlyBase.js'
+import { Client } from './Client.js'
 import {
 	OutgoingMessage,
 	CommandPayload,
@@ -11,7 +11,7 @@ import {
 	CommandListPayload,
 	NotificationPayload,
 	DisplayDisconnectedPayload,
-	ControlyOptions,
+	ClientOptions,
 } from './types.js'
 
 /**
@@ -55,14 +55,14 @@ import {
  * });
  * ```
  */
-export class Controller extends ControlyBase<ControllerEventMap> {
+export class Controller extends Client<ControllerEventMap> {
 	private waitingList: string[] = []
 
 	/**
 	 * Creates an instance of a Controller client.
 	 * @param options The configuration options for the Controller.
 	 */
-	constructor(options: ControlyOptions) {
+	constructor(options: ClientOptions) {
 		super(options, {
 			type: 'controller',
 			id: options.id || '',

@@ -4,7 +4,7 @@
 /**
  * Represents the type of a WebSocket message.
  */
-export type MessageType = 'set_id' | 'command_list' | 'command' | 'status' | 'subscribe' | 'unsubscribe' | 'notification' | 'error' | 'subscribed' | 'unsubscribed' | 'waiting';
+export type MessageType = 'set_id' | 'command_list' | 'command' | 'status' | 'subscribe' | 'unsubscribe' | 'notification' | 'error' | 'subscribed' | 'unsubscribed' | 'waiting' | 'set_command';
 /**
  * Base interface for all WebSocket messages.
  */
@@ -126,7 +126,7 @@ export type Command = ButtonCommand | TextCommand | NumberCommand | SelectComman
 /**
  * Payload for the `command_list` message from the server.
  */
-export type CommandListPayload = Command[];
+export type CommandListPayload = string;
 /**
  * Generic handler for events that carry a payload and an optional source ID.
  */
@@ -204,12 +204,12 @@ export interface DisplayEventMap {
 /**
  * Options for initializing a Controly client.
  */
-export interface ControlyOptions {
+export interface ClientOptions {
     /**
      * The WebSocket URL of the relay server.
      * @example 'wss://controly.1li.tw/ws'
      */
-    serverUrl: string;
+    serverUrl?: string;
     /**
      * An optional authentication token.
      */
@@ -218,11 +218,6 @@ export interface ControlyOptions {
      * An optional client ID to resume a previous session.
      */
     id?: string;
-    /**
-     * For Displays, the URL to the `command.json` file.
-     * @example 'http://localhost:3000/command.json'
-     */
-    commandUrl?: string;
     /**
      * Whether to automatically reconnect on unexpected disconnection.
      * @default true

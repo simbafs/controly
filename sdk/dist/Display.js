@@ -1,7 +1,7 @@
 /**
  * @file Implements the Display client for the Controly SDK.
  */
-import { ControlyBase } from './ControlyBase.js';
+import { Client } from './Client.js';
 /**
  * The Display client for Controly.
  * This class is used for devices that need to be controlled remotely.
@@ -29,7 +29,7 @@ import { ControlyBase } from './ControlyBase.js';
  * display.connect();
  * ```
  */
-export class Display extends ControlyBase {
+export class Display extends Client {
     /**
      * Creates an instance of a Display client.
      * @param options The configuration options for the Display.
@@ -38,7 +38,6 @@ export class Display extends ControlyBase {
         super(options, {
             type: 'display',
             id: options.id || '',
-            command_url: options.commandUrl || '',
             token: options.token || '',
         });
         this.commandHandlers = new Map();
@@ -68,6 +67,12 @@ export class Display extends ControlyBase {
         this.sendMessage({
             type: 'status',
             payload,
+        });
+    }
+    setCommandList(commandList) {
+        this.sendMessage({
+            type: 'set_command',
+            payload: commandList,
         });
     }
     /**

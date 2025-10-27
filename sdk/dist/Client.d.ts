@@ -1,7 +1,7 @@
 /**
  * @file Implements the base client with common WebSocket logic for Controly.
  */
-import { IncomingMessage, OutgoingMessage, MessageType, ControlyOptions } from './types.js';
+import { IncomingMessage, OutgoingMessage, MessageType, ClientOptions } from './types.js';
 /**
  * An internal, simple event emitter.
  * @template T - A map of event names to their handler types.
@@ -25,7 +25,7 @@ declare class EventEmitter<T extends Record<string, (...args: any[]) => void>> {
  * Abstract base class for Controly clients, handling common WebSocket functionality.
  * @template EventMap - A map of event names to their handler types.
  */
-export declare abstract class ControlyBase<EventMap extends Record<string, (...args: any[]) => void>> {
+export declare abstract class Client<EventMap extends Record<string, (...args: any[]) => void>> {
     protected ws: WebSocket | null;
     protected emitter: EventEmitter<EventMap>;
     protected clientId: string | null;
@@ -40,11 +40,11 @@ export declare abstract class ControlyBase<EventMap extends Record<string, (...a
      */
     readonly fullUrl: string;
     /**
-     * Creates an instance of ControlyBase.
+     * Creates an instance of Client.
      * @param options The connection options.
      * @param params URL query parameters to be added to the server URL.
      */
-    constructor(options: ControlyOptions, params: Record<string, string>);
+    constructor(options: ClientOptions, params: Record<string, string>);
     /**
      * Registers an event listener for a specific event.
      * @param eventName The name of the event to listen for.
